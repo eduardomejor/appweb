@@ -1,0 +1,176 @@
+USAR TU REPOSITORIO DE GITHUB DESDE OTRO ORDENADOR
+====================================================
+
+REPOSITORIO: https://github.com/eduardomejor/appweb.git
+
+
+1) PRIMERA VEZ EN OTRO ORDENADOR
+--------------------------------
+
+1. Instala Git si no lo tiene instalado.
+
+2. Mete el USB si quieres guardar el proyecto alli.
+   Tambien puedes guardarlo en una carpeta normal del ordenador.
+
+3. Abre la terminal (CMD en Windows).
+
+4. Si quieres guardarlo en el USB, por ejemplo en la unidad E:
+
+E:
+cd \
+
+5. Clona tu repositorio desde GitHub:
+
+git clone https://github.com/eduardomejor/appweb.git
+
+6. Entra en la carpeta que se ha creado:
+
+cd appweb
+
+7. Comprueba que esta conectado a GitHub:
+
+git remote -v
+
+Debe aparecer:
+
+origin  https://github.com/eduardomejor/appweb.git
+
+
+NO HAGAS ESTO SI YA CLONASTE EL REPOSITORIO:
+---------------------------------------------
+
+git init
+git remote add origin ...
+
+Esos comandos solo se usan para conectar una carpeta nueva
+con un repositorio de GitHub. Con "git clone" ya queda conectado.
+
+
+2) ACTUALIZAR EL REPOSITORIO CADA VEZ
+-------------------------------------
+
+Abre la terminal dentro de la carpeta del proyecto:
+
+cd E:\appweb
+
+Despues ejecuta estos comandos:
+
+git pull origin main
+git add .
+git commit -m "Descripcion de lo que has cambiado"
+git push origin main
+
+
+EJEMPLO REAL
+------------
+
+Si has anadido o cambiado archivos de tu portafolio:
+
+git pull origin main
+git add .
+git commit -m "He actualizado el portafolio"
+git push origin main
+
+
+3) SI NO HA CAMBIADO NADA EN GITHUB
+-----------------------------------
+
+Si solo tu usas el repositorio y no has subido cambios
+desde otro ordenador, puedes hacer directamente:
+
+git add .
+git commit -m "Mis cambios"
+git push
+
+Aun asi, es recomendable hacer "git pull origin main"
+antes de empezar a trabajar.
+
+
+4) INICIO DE SESION EN GITHUB
+-----------------------------
+
+La primera vez que hagas "git push" en ese ordenador,
+GitHub puede pedirte iniciar sesion.
+
+- Si se abre una ventana del navegador, inicia sesion y acepta.
+- Si te pide usuario y contrasena en la terminal:
+  - Usuario: tu usuario de GitHub, por ejemplo eduardomejor
+  - Contrasena: NO uses la contrasena normal de GitHub.
+    Usa un Personal Access Token (token de acceso personal).
+
+Puedes crear un token en GitHub:
+Settings -> Developer settings -> Personal access tokens -> Tokens (classic)
+o Fine-grained tokens.
+
+Copia el token y pegalo cuando Git te pida la contrasena.
+
+
+5) SI EL USB YA TIENE EL PROYECTO
+---------------------------------
+
+Si en el USB ya esta la carpeta del proyecto y dentro hay
+una carpeta oculta llamada ".git", NO la clones otra vez.
+
+Entra directamente en la carpeta:
+
+cd E:\appweb
+
+Y actualiza asi:
+
+git pull origin main
+git add .
+git commit -m "Mis cambios"
+git push origin main
+
+
+6) SI APARECE ESTE ERROR EN EL USB
+----------------------------------
+
+fatal: detected dubious ownership in repository
+
+Ejecuta una sola vez, cambiando la ruta por la tuya:
+
+git config --global --add safe.directory "E:/appweb"
+
+Despues vuelve a probar:
+
+git status
+git pull origin main
+git add .
+git commit -m "Mis cambios"
+git push origin main
+
+
+7) COMANDOS UTILES
+------------------
+
+Ver que archivos han cambiado:
+
+git status
+
+Ver el historial de commits:
+
+git log
+
+Ver a que repositorio esta conectado:
+
+git remote -v
+
+Descargar cambios de GitHub:
+
+git pull origin main
+
+Subir cambios a GitHub:
+
+git push origin main
+
+
+8) RECORDATORIO RAPIDO
+----------------------
+
+Para actualizar tu repositorio desde otro ordenador:
+
+git pull origin main
+git add .
+git commit -m "Mensaje claro"
+git push origin main
