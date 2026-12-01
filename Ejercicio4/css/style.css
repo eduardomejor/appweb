@@ -1,0 +1,40 @@
+body {
+  background-color: #f8f8c4;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 10px;
+  padding: 20px;
+}
+
+h1 {
+  width: 80%;
+  margin: 20px auto 30px auto;
+  text-align: center;
+  color: #ff0000;
+  background-color: #000;
+  border: 1px solid #1a1aff;
+}
+
+nav {
+  overflow: hidden;            /* el alto lo marca el contenido */
+  padding: 8px 5px;
+  background-color: #d4d4d4;
+  border: 1px solid #333;
+}
+
+nav ul {
+  list-style: none;            /* menú horizontal */
+  margin: 0 10px 0 10px;
+  padding: 0;
+}
+
+nav ul li {
+  float: left;
+  margin-left: 20px;
+}
+
+/* Orden obligatorio: link, visited, hover */
+a:link    { color: #000; font-weight: bold; text-decoration: none;
+            display: block; padding: 6px 10px; }
+a:visited { color: #000; font-weight: bold; text-decoration: none;
+            display: block; padding: 6px 10px; }
+a:hover   { color: #fff; background-color: #ff0000; }
