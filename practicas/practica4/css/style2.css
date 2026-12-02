@@ -11,7 +11,7 @@ nav {
 }
 nav ul {
   list-style-type: circle;                 /* menú vertical */
-  list-style-image: url("img/carpeta.gif"); /* SUBIR NOTA: imagen en vez de círculos */
+  list-style-image: url("../img/carpeta.gif"); /* SUBIR NOTA: imagen en vez de círculos */
   margin: 0 10px 0 10px;
   padding-left: 25px;
 }

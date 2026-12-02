@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prácticas de Aplicaciones Web de EduardoMJ: HTML y CSS.">
     <title>Aplicaciones Web</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <header>
-        <a href="#" class="logo">EduardoMJ</a>
+        <a href="index.html" class="logo">EduardoMJ</a>
 
         <nav>
-            <a href="#" class="active">Inicio</a>
+            <a href="index.html" class="active">Inicio</a>
             <a href="https://drive.google.com/drive/folders/1xRtA7qGKnrbuWGfvdyY8kxQELAWTRjR8?usp=sharing">Drive</a>
             <a href="https://eduardomejor.github.io/uso-de-git/">Como usar Git</a>
         </nav>
@@ -34,18 +36,19 @@
             <div class="botones">
                 <a href="practicas/practica1/index.html" class="btn">Práctica 1</a>
                 <a href="practicas/practica2/index.html" class="btn">Práctica 2</a>
-                <a href="practicas/practica3/index.html" class="btn">Práctica 3</a>
+                <!-- Cuando exista practicas/practica3/index.html: quita "disabled", aria-disabled y pon el href real -->
+                <a class="btn disabled" aria-disabled="true" title="Próximamente">Práctica 3</a>
                 <a href="practicas/practica4/principal.html" class="btn">Práctica 4</a>
-                <a href="practicas/practica5/colocar-imagenes/index.html" class="btn">Práctica 5</a>
-                <a href="#" class="btn">Examen Practico 1</a>
+                <a href="practicas/practica5/index.html" class="btn">Práctica 5</a>
+                <!-- Igual que la práctica 3: activar cuando esté hecho el examen -->
+                <a class="btn disabled" aria-disabled="true" title="Próximamente">Examen Práctico 1</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>Roberto Eduado Muñoz Juarez, IA y Youtube| Aplicaciones Web</p>
+        <p>Roberto Eduardo Muñoz Juárez, IA y Youtube | Aplicaciones Web</p>
     </footer>
 
 </body>
-</html>
 </html>

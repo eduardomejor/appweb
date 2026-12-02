@@ -154,6 +154,12 @@ nav a.active {
     transform: scale(1.05);
 }
 
+.btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none; /* no clicable hasta que exista la práctica */
+}
+
 /* ---------- texto que va cambiando ---------- */
 
 .typing-text span {
