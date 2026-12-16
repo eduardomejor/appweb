@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.openstreetmap.org;">
+    <title>Deportivos — Archivo Multimedia</title>
+
+    <!-- Fuentes de Google Fonts: Lora para títulos y DM Sans para texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-contenido">
+            <a href="#portada" class="logo">
+                <!-- Logo sencillo en SVG de un volante -->
+                <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 14H13M19 14H27M16 19V28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>Garaje Clásico</span>
+            </a>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="#galeria">Galería</a>
+                <a href="#carrusel">Carrusel</a>
+                <a href="#video">Vídeo</a>
+                <a href="#sonido">Sonido</a>
+                <a href="#mapa">Circuito</a>
+                <a href="#quiz">Quiz</a>
+                <button id="btn-tema" class="btn-tema" type="button">Modo oscuro</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. PORTADA -->
+        <section id="portada" class="portada">
+            <div class="contenedor">
+                <p class="etiqueta">Colección multimedia</p>
+                <h1>Coches deportivos en detalle</h1>
+                <p class="intro">
+                    Fotografías, sonido de motor, vídeo en pista y un pequeño cuestionario sobre automovilismo.
+                </p>
+                <figure class="portada-imagen">
+                    <img src="media/fotos/coche1.jpg" alt="Coche deportivo rojo aparcado en una carretera de montaña">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 2. GALERÍA (6 IMÁGENES EN GRID CON TAMAÑOS VARIADOS) -->
+        <section id="galeria" class="seccion">
+            <div class="contenedor">
+                <h2>Galería</h2>
+                <p class="descripcion-seccion">Haz clic en cualquier fotografía para ampliarla.</p>
+
+                <div class="rejilla-galeria">
+                    <figure class="item-galeria destacada">
+                        <img src="media/fotos/coche2.jpg" alt="Deportivo negro visto desde el lateral en estudio" data-ampliable>
+                        <figcaption>Líneas bajas y perfil aerodinámico.</figcaption>
+                    </figure>
+
+                    <figure class="item-galeria">
+                        <img src="media/fotos/coche3.jpg" alt="Coche deportivo blanco estacionado frente a un edificio" data-ampliable>
+                        <figcaption>Frontal ancho con tomas de aire.</figcaption>
+                    </figure>
+
+                    <figure class="item-galeria">
+                        <img src="media/fotos/coche4.jpg" alt="Deportivo rojo en carretera abierta" data-ampliable>
+                        <figcaption>Carrocería en rojo clásico.</figcaption>
+                    </figure>
+
+                    <figure class="item-galeria">
+                        <img src="media/fotos/coche5.jpg" alt="Deportivo gris en un entorno urbano" data-ampliable>
+                        <figcaption>Diseño sobrio en tono metálico.</figcaption>
+                    </figure>
+
+                    <figure class="item-galeria">
+                        <img src="media/fotos/coche6.jpg" alt="Coche deportivo amarillo visto desde tres cuartos" data-ampliable>
+                        <figcaption>Llantas ligeras y paso de rueda ancho.</figcaption>
+                    </figure>
+
+                    <figure class="item-galeria ancha">
+                        <img src="media/fotos/coche7.jpg" alt="Deportivo oscuro en pista con iluminación suave" data-ampliable>
+                        <figcaption>Preparado para rodar en circuito.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RECORRIDO FOTOGRÁFICO (CARRUSEL) -->
+        <section id="carrusel" class="seccion">
+            <div class="contenedor">
+                <h2>Recorrido fotográfico</h2>
+                <div class="carrusel-caja" id="carrusel-zona">
+                    <div class="carrusel-ventana">
+                        <img id="carrusel-img" class="carrusel-img" src="media/fotos/coche1.jpg" alt="Coche deportivo rojo aparcado en una carretera de montaña">
+                    </div>
+
+                    <!-- Barra de progreso fina -->
+                    <div class="barra-progreso">
+                        <div id="progreso-relleno" class="progreso-relleno"></div>
+                    </div>
+
+                    <div class="carrusel-barra">
+                        <p id="carrusel-pie" class="carrusel-pie">1 / 4 — Deportivo rojo en carretera</p>
+                        <div class="carrusel-controles">
+                            <button id="btn-anterior" class="btn-secundario" type="button">Anterior</button>
+                            <button id="btn-play" class="btn-secundario" type="button">Reproducir</button>
+                            <button id="btn-siguiente" class="btn-secundario" type="button">Siguiente</button>
+                        </div>
+                    </div>
+
+                    <!-- Miniaturas para saltar a una foto -->
+                    <div id="carrusel-miniaturas" class="carrusel-miniaturas" aria-label="Miniaturas del carrusel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VÍDEO -->
+        <section id="video" class="seccion">
+            <div class="contenedor">
+                <h2>Vídeo en pista</h2>
+                <div class="bloque-media">
+                    <video controls preload="metadata">
+                        <source src="media/videos/deportivo.webm" type="video/webm">
+                        Tu navegador no puede reproducir este vídeo.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SONIDO DEL MOTOR -->
+        <section id="sonido" class="seccion">
+            <div class="contenedor">
+                <h2>Sonido del motor</h2>
+                <p class="descripcion-seccion">Grabación de motor en circuito.</p>
+                <div class="bloque-media">
+                    <audio controls preload="metadata">
+                        <source src="media/audios/motor.ogg" type="audio/ogg">
+                        Tu navegador no puede reproducir este audio.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MAPA DEL CIRCUITO DE JEREZ -->
+        <section id="mapa" class="seccion">
+            <div class="contenedor">
+                <h2>Circuito de Jerez</h2>
+                <p class="descripcion-seccion">Ubicación del trazado en Jerez de la Frontera.</p>
+                <div class="bloque-media">
+                    <iframe
+                        title="Mapa del Circuito de Jerez"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=-6.0460%2C36.7010%2C-6.0210%2C36.7160&amp;layer=mapnik"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. QUIZ DE 3 PREGUNTAS -->
+        <section id="quiz" class="seccion">
+            <div class="contenedor">
+                <h2>Quiz sobre deportivos</h2>
+                <form id="form-quiz" class="quiz-caja">
+                    <fieldset class="pregunta">
+                        <legend>1. ¿Para qué sirve el alerón trasero en un coche deportivo?</legend>
+                        <label><input type="radio" name="p1" value="a"> Para mejorar la carga aerodinámica y el agarre</label>
+                        <label><input type="radio" name="p1" value="b"> Para enfriar el combustible del depósito</label>
+                        <label><input type="radio" name="p1" value="c"> Para reducir el peso del eje delantero</label>
+                    </fieldset>
+
+                    <fieldset class="pregunta">
+                        <legend>2. ¿Qué ventaja tiene un motor colocado en posición central?</legend>
+                        <label><input type="radio" name="p2" value="a"> Deja más espacio para el maletero trasero</label>
+                        <label><input type="radio" name="p2" value="b"> Reparte mejor el peso entre ambos ejes</label>
+                        <label><input type="radio" name="p2" value="c"> Consume menos aceite en ciudad</label>
+                    </fieldset>
+
+                    <fieldset class="pregunta">
+                        <legend>3. ¿Qué función cumplen los discos de freno perforados?</legend>
+                        <label><input type="radio" name="p3" value="a"> Disipar mejor el calor en frenadas fuertes</label>
+                        <label><input type="radio" name="p3" value="b"> Hacer más ruido al aparcar</label>
+                        <label><input type="radio" name="p3" value="c"> Aumentar la altura libre al suelo</label>
+                    </fieldset>
+
+                    <button type="submit" class="btn-primario">Comprobar respuestas</button>
+                    <p id="resultado-quiz" class="resultado-quiz" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PARA AMPLIAR IMÁGENES -->
+    <div id="modal-imagen" class="modal" hidden>
+        <div class="modal-contenido">
+            <button id="btn-cerrar-modal" class="btn-cerrar" type="button">Cerrar</button>
+            <img id="modal-img" src="" alt="">
+            <p id="modal-texto" class="modal-texto"></p>
+        </div>
+    </div>
+
+    <!-- 8. FOOTER CON CRÉDITOS -->
+    <footer class="pie">
+        <div class="contenedor">
+            <p><strong>Créditos multimedia:</strong></p>
+            <p>
+                Fotografías (coche1 a coche8): Unsplash (licencia gratuita Unsplash).
+                Vídeo (2025-08-15 Monterey Ferrari F80.webm) y audio (Audi R8 2000.ogg): Wikimedia Commons (licencia libre CC).
+                Mapa: OpenStreetMap.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

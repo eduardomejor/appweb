@@ -261,3 +261,13 @@ footer {
         font-size: 4.5rem;
     }
 }
+
+.separador-trimestre {
+    margin: 2.5rem 0 1.5rem;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.titulo-trimestre {
+    margin-bottom: 1rem;
+}

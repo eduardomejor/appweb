@@ -1,32 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Formulario</title>
+    <title>Formulario sobre el uso de redes sociales</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
+
+    <!-- Barra de progreso fina arriba -->
+    <div class="barra-progreso" aria-hidden="true">
+        <div id="progreso" class="progreso"></div>
+    </div>
+
     <main class="contenedor">
-        <form id="Enviar" class="formulario" action="procesar_formulario.php" method="POST">
+        <form id="formulario" class="formulario" novalidate>
             <header class="formulario-cabecera">
                 <h1>Formulario sobre el uso de redes sociales</h1>
                 <p>Completa tus datos y cuéntanos cómo utilizas tus redes sociales.</p>
+                <p class="aviso-privacidad">Los datos introducidos no se guardan ni se envían a ningún servidor.</p>
             </header>
 
             <fieldset class="grupo">
                 <legend>Datos personales</legend>
 
-                <div class="campo">
-                    <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
-                </div>
+                <div class="fila-dos">
+                    <div class="campo">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        <p id="error-nombre" class="error-campo" aria-live="polite"></p>
+                    </div>
 
-                <div class="campo">
-                    <label for="email">Correo electrónico</label>
-                    <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es" required>
+                    <div class="campo">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" placeholder="nombre@ejemplo.es" required>
+                        <p id="error-email" class="error-campo" aria-live="polite"></p>
+                    </div>
                 </div>
 
                 <div class="campo">
@@ -42,60 +51,67 @@
                     <p class="pregunta">¿Qué redes sociales utilizas?</p>
                     <div class="opciones">
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="instagram">
+                            <input type="checkbox" name="redes[]" value="Instagram">
                             <span>Instagram</span>
                         </label>
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="tiktok">
+                            <input type="checkbox" name="redes[]" value="TikTok">
                             <span>TikTok</span>
                         </label>
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="whatsapp">
+                            <input type="checkbox" name="redes[]" value="WhatsApp">
                             <span>WhatsApp</span>
                         </label>
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="youtube">
+                            <input type="checkbox" name="redes[]" value="YouTube">
                             <span>YouTube</span>
                         </label>
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="x">
+                            <input type="checkbox" name="redes[]" value="X">
                             <span>X</span>
                         </label>
                         <label class="opcion">
-                            <input type="checkbox" name="redes[]" value="otras">
+                            <input type="checkbox" id="check-otras" name="redes[]" value="Otras">
                             <span>Otras</span>
                         </label>
                     </div>
                 </div>
 
+                <!-- Campo oculto que aparece si se marca "Otras" -->
+                <div id="campo-otras" class="campo" hidden>
+                    <label for="otras-redes">¿Qué otras redes utilizas?</label>
+                    <input type="text" id="otras-redes" name="otras_redes" placeholder="Escribe cuáles...">
+                </div>
+
                 <div class="campo">
-                    <label for="tiempo">¿Cuánto tiempo al día las usas?</label>
+                    <label for="tiempo">¿Cuánto tiempo al día las usas? *</label>
                     <select id="tiempo" name="tiempo" required>
                         <option value="">Selecciona una opción</option>
-                        <option value="menos1">Menos de 1 hora</option>
-                        <option value="1-3">Entre 1 y 3 horas</option>
-                        <option value="3-5">Entre 3 y 5 horas</option>
-                        <option value="mas5">Más de 5 horas</option>
+                        <option value="Menos de 1 hora">Menos de 1 hora</option>
+                        <option value="Entre 1 y 3 horas">Entre 1 y 3 horas</option>
+                        <option value="Entre 3 y 5 horas">Entre 3 y 5 horas</option>
+                        <option value="Más de 5 horas">Más de 5 horas</option>
                     </select>
+                    <p id="error-tiempo" class="error-campo" aria-live="polite"></p>
                 </div>
 
                 <div class="campo">
                     <p class="pregunta">¿Para qué las usas principalmente?</p>
                     <div class="opciones">
                         <label class="opcion">
-                            <input type="radio" name="uso" value="ocio" required>
+                            <input type="radio" name="uso" value="Ocio">
                             <span>Ocio</span>
                         </label>
                         <label class="opcion">
-                            <input type="radio" name="uso" value="estudio">
+                            <input type="radio" name="uso" value="Estudio">
                             <span>Estudio</span>
                         </label>
                         <label class="opcion">
-                            <input type="radio" name="uso" value="amigos">
+                            <input type="radio" name="uso" value="Hablar con amigos">
                             <span>Hablar con amigos</span>
                         </label>
                         <label class="opcion">
-                            <input type="radio" name="uso" value="noticias">
+                            <input type="radio" name="uso" value="Noticias">
                             <span>Noticias</span>
                         </label>
                     </div>
@@ -103,14 +119,23 @@
 
                 <div class="campo">
                     <label for="comentarios">¿Quieres añadir algo más?</label>
-                    <textarea id="comentarios" name="comentarios" rows="4"
-                        placeholder="Escribe aquí tus comentarios..."></textarea>
+                    <textarea id="comentarios" name="comentarios" rows="4" maxlength="300" placeholder="Escribe aquí tus comentarios..."></textarea>
+                    <p id="contador-comentarios" class="contador">0 / 300 caracteres</p>
                 </div>
             </fieldset>
 
-            <input type="submit" value="Enviar" class="boton-enviar">
+            <button type="submit" class="boton-enviar">Enviar respuestas</button>
         </form>
-    </main>
-</body>
 
+        <!-- Resumen tras enviar -->
+        <section id="resumen" class="resumen" hidden>
+            <h2>Resumen de tus respuestas</h2>
+            <p class="aviso-privacidad">Los datos introducidos no se guardan ni se envían a ningún servidor.</p>
+            <dl id="lista-resumen" class="lista-resumen"></dl>
+            <button id="btn-reiniciar" type="button" class="boton-enviar">Volver a empezar</button>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
 </html>
