@@ -1,15 +1,23 @@
+// Esperamos a que todo el HTML esté cargado antes de ejecutar el código
 document.addEventListener("DOMContentLoaded", () => {
 
-    // 1. Modo oscuro
+    // -----------------------------------------------------------------
+    // 1. MODO OSCURO
+    // -----------------------------------------------------------------
     const btnTema = document.getElementById("btn-tema");
 
     btnTema.addEventListener("click", () => {
+        // Añade o quita la clase "oscuro" en el <body>
         document.body.classList.toggle("oscuro");
         const esOscuro = document.body.classList.contains("oscuro");
+        // Cambia el texto del botón según el tema activo
         btnTema.textContent = esOscuro ? "Modo claro" : "Modo oscuro";
     });
 
-    // 2. Carrusel completo
+    // -----------------------------------------------------------------
+    // 2. CARRUSEL AUTOMÁTICO CON FLECHAS Y BARRA DE PROGRESO
+    // -----------------------------------------------------------------
+    // Lista de fotos que se muestran en el carrusel
     const fotos = [
         {
             src: "media/fotos/coche1.jpg",
@@ -33,8 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
-    let indice = 0;
-    let porcentaje = 0;
+    let indice = 0;      // Posición de la foto actual
+    let porcentaje = 0;  // Progreso de la barra (de 0 a 100)
 
     const carruselImg = document.getElementById("carrusel-img");
     const carruselPie = document.getElementById("carrusel-pie");
@@ -43,12 +51,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSiguiente = document.getElementById("btn-siguiente");
     const carruselZona = document.getElementById("carrusel-zona");
 
+    // Cambia la foto del carrusel con un efecto de fundido suave
     function cambiarFoto(nuevoIndice) {
+        // El operador % hace que al llegar al final vuelva al principio (y viceversa)
         indice = (nuevoIndice + fotos.length) % fotos.length;
         porcentaje = 0;
         progresoRelleno.style.width = "0%";
 
-        // Fundido suave al cambiar de imagen
         carruselImg.classList.add("desvanecer");
         setTimeout(() => {
             carruselImg.src = fotos[indice].src;
@@ -59,10 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
         carruselPie.textContent = `${indice + 1} / ${fotos.length} — ${fotos[indice].pie}`;
     }
 
+    // Botones de flecha izquierda y derecha dentro del carrusel
     btnAnterior.addEventListener("click", () => cambiarFoto(indice - 1));
     btnSiguiente.addEventListener("click", () => cambiarFoto(indice + 1));
 
-    // Avance automático continuo del carrusel
+    // Avance automático continuo cada 4 segundos (100ms * 40 pasos)
     setInterval(() => {
         porcentaje += 2.5;
         progresoRelleno.style.width = `${porcentaje}%`;
@@ -71,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }, 100);
 
-    // Flechas del teclado
+    // Control con las flechas del teclado
     document.addEventListener("keydown", (evento) => {
         if (evento.key === "ArrowLeft") {
             cambiarFoto(indice - 1);
@@ -80,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Deslizar con el dedo en móvil
+    // Control táctil para deslizar con el dedo en móvil
     let inicioX = 0;
     carruselZona.addEventListener("touchstart", (evento) => {
         inicioX = evento.touches[0].clientX;
@@ -96,13 +106,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 3. Modal para ampliar imágenes (cerrar con botón, fondo o Escape)
+    // -----------------------------------------------------------------
+    // 3. MODAL PARA AMPLIAR IMÁGENES AL HACER CLIC
+    // -----------------------------------------------------------------
     const modal = document.getElementById("modal-imagen");
     const modalImg = document.getElementById("modal-img");
     const modalTexto = document.getElementById("modal-texto");
     const btnCerrarModal = document.getElementById("btn-cerrar-modal");
     const imagenesAmpliables = document.querySelectorAll("[data-ampliable]");
 
+    // Al hacer clic en cualquier foto de la galería, se abre el modal
     imagenesAmpliables.forEach((imagen) => {
         imagen.addEventListener("click", () => {
             modalImg.src = imagen.src;
@@ -116,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.hidden = true;
     }
 
+    // Cerrar con el botón, haciendo clic fuera o pulsando Escape
     btnCerrarModal.addEventListener("click", cerrarModal);
 
     modal.addEventListener("click", (evento) => {
