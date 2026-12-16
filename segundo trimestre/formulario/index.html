@@ -6,6 +6,7 @@
     <meta name="author" content="Roberto Eduardo Muñoz Juárez">
     <title>Formulario sobre el uso de redes sociales</title>
     <link rel="stylesheet" href="estilos.css">
+    <script src="app.js"></script>
 </head>
 <body>
 
@@ -15,7 +16,7 @@
     </div>
 
     <main class="contenedor">
-        <form id="formulario" class="formulario" novalidate>
+        <form id="formulario" class="formulario" action="procesar_formulario.php" method="POST" novalidate>
             <header class="formulario-cabecera">
                 <h1>Formulario sobre el uso de redes sociales</h1>
                 <p>Completa tus datos y cuéntanos cómo utilizas tus redes sociales.</p>
@@ -136,7 +137,5 @@
             <button id="btn-reiniciar" type="button" class="boton-enviar">Volver a empezar</button>
         </section>
     </main>
-
-    <script src="app.js"></script>
 </body>
 </html>
